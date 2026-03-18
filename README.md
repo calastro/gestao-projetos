@@ -1,36 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pulse Projects
 
-## Getting Started
+Sistema SaaS de gestao de projetos inspirado em Trello e ClickUp, construido com Next.js, TypeScript, Tailwind CSS, React Query, Zustand e Supabase.
 
-First, run the development server:
+## O que esta pronto
+
+- Autenticacao com Supabase Auth
+- Perfil de usuario sincronizado automaticamente
+- Dashboard com:
+  - projetos ativos
+  - tarefas concluidas
+  - tarefas atrasadas
+  - tarefas com vencimento nos proximos 7 dias
+  - distribuicao por status
+  - carga por responsavel
+  - painel de metas
+- Workspace com:
+  - multiplos projetos
+  - multiplos boards por projeto
+  - listas customizaveis por board
+  - cards com prioridade, responsavel, datas, etiquetas e checklist
+  - drag-and-drop entre listas
+  - filtros por status, responsavel, prioridade, prazo e busca textual
+- Schema SQL completo para Supabase com:
+  - tabelas
+  - relacionamentos
+  - triggers
+  - RLS policies
+  - indices
+
+## Stack
+
+- Next.js 16
+- React 19
+- Tailwind CSS 4
+- @supabase/supabase-js
+- @tanstack/react-query
+- Zustand
+- dnd-kit
+- Recharts
+- Sonner
+
+## Setup local
+
+1. Instale dependencias:
+
+```bash
+npm install
+```
+
+2. Copie o arquivo de ambiente:
+
+```bash
+cp .env.example .env.local
+```
+
+3. Preencha:
+
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+
+4. No Supabase, execute o SQL de [`supabase/schema.sql`](./supabase/schema.sql)
+
+5. Rode a aplicacao:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+6. Acesse [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Provisionamento do banco
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+O arquivo [`supabase/schema.sql`](./supabase/schema.sql) cria:
 
-## Learn More
+- `profiles`
+- `projects`
+- `project_members`
+- `boards`
+- `board_lists`
+- `cards`
+- `card_labels`
+- `card_label_links`
+- `checklist_items`
+- `goals`
 
-To learn more about Next.js, take a look at the following resources:
+Tambem inclui:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- trigger para criar/atualizar perfil a partir de `auth.users`
+- triggers para sincronizar `project_id` nas tabelas filhas
+- politicas RLS por membro do projeto
+- acesso de escrita para `owner`, `admin` e `member`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Observacao sobre MCP
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Nesta sessao do agente, os MCPs de Stitch e Supabase nao estavam disponiveis. Por isso, a estrutura frontend foi inicializada localmente e o schema SQL foi entregue pronto para ser aplicado no projeto Supabase que voce criar.
